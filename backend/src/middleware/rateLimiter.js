@@ -3,10 +3,13 @@
  *
  * Admin login stays unrestricted (ops console). Upload endpoints use
  * [uploadRateLimiter] so a stolen session cannot flood /sos/upload.
+ *
+ * Default upload max is high enough for lab/paper S6 (R×8 GATEWAY uploads)
+ * without HTTP 429; override with RATE_LIMIT_UPLOAD_MAX in production if needed.
  */
 
 const windowMs = () => Number(process.env.RATE_LIMIT_WINDOW_MS) || 15 * 60 * 1000;
-const uploadMax = () => Number(process.env.RATE_LIMIT_UPLOAD_MAX) || 30;
+const uploadMax = () => Number(process.env.RATE_LIMIT_UPLOAD_MAX) || 500;
 const sensitiveMax = () => Number(process.env.RATE_LIMIT_SENSITIVE_MAX) || 20;
 const generalMax = () => Number(process.env.RATE_LIMIT_GENERAL_MAX) || 300;
 

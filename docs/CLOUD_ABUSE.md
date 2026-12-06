@@ -4,9 +4,10 @@
 
 ## Rate limiting
 
-`uploadRateLimiter` is a per-user (else per-IP) sliding window. Default 30
+`uploadRateLimiter` is a per-user (else per-IP) sliding window. Default 500
 accepted attempts per 15 minutes (`RATE_LIMIT_UPLOAD_MAX`,
-`RATE_LIMIT_WINDOW_MS`). Admin login is not rate-limited.
+`RATE_LIMIT_WINDOW_MS`) so lab/paper multi-rep cloud uploads do not 429.
+Override via env for tighter production caps. Admin login is not rate-limited.
 
 ## Independent uploaders
 
